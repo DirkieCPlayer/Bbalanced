@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-stone-900 font-sans antialiased;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-medium px-6 py-3 rounded-full transition-all duration-200 shadow-soft hover:shadow-card hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent border-2 border-sage-600 text-sage-700 hover:bg-sage-600 hover:text-white font-medium px-6 py-3 rounded-full transition-all duration-200;
+  }
+
+  .btn-terracotta {
+    @apply inline-flex items-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-6 py-3 rounded-full transition-all duration-200 shadow-soft hover:shadow-card hover:-translate-y-0.5;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-semibold text-stone-900;
+  }
+
+  .section-subheading {
+    @apply text-lg text-stone-500 font-light mt-3 max-w-xl;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-soft hover:shadow-card transition-shadow duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:border-transparent transition-all duration-200 text-sm;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f4f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #a2be95;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #789f69;
+}
+
+/* Smooth reveal for sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
